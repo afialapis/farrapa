@@ -51,24 +51,16 @@ function collMatches(coll, params) {
   return fdata
 }
 
-function collSort(coll, by, order) {
+function collSort(coll, by, order, locale) {
   if (by === undefined) {
     return coll
   }
   const ft = order === "desc" ? -1 : 1
+  const collator = new Intl.Collator(locale, { sensitivity: "accent" })
   return coll.slice().sort((a, b) => {
-    /*
-    const fa = a[by].toLowerCase(), fb = b[by].toLowerCase()
-    if (fa < fb) //sort string ascending
-      return -1 * ft
-    if (fa > fb)
-      return 1 * ft
-    return 0 //default return value (no sorting)
-    */
-    //return (a[by]-b[by])*ft
     let av, bv
 
-    if (typeof by === "object") {
+    if (by && typeof by === "object") {
       av = _deepGet(a, by.field)
       bv = _deepGet(b, by.field)
       av = by.map[av] || ""
@@ -81,13 +73,10 @@ function collSort(coll, by, order) {
       bv = _deepGet(b, by)
     }
     if (typeof av === "string" && typeof bv === "string") {
-      av = av.toLowerCase()
-      bv = bv.toLowerCase()
+      return collator.compare(av, bv) * ft
     }
 
-    if (av < bv)
-      //sort string ascending
-      return -1 * ft
+    if (av < bv) return -1 * ft
     if (av > bv) return 1 * ft
     return 0
   })
@@ -138,4 +127,4 @@ function collTotalBy(arr, field) {
   return f
 }
 
-export { arrayChunk, arraySum, arrayRemove, collMatches, collSort, collMaxBy, collTotalBy }
+export { arrayChunk, arrayRemove, arraySum, collMatches, collMaxBy, collSort, collTotalBy }

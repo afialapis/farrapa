@@ -42,4 +42,4 @@ function toTitleCase(str) {
   return str.replace(/\w*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase())
 }
 
-export { lpad, ltrim, slugify, hashFromString, toTitleCase }
+export { hashFromString, lpad, ltrim, slugify, toTitleCase }

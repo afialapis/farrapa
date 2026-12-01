@@ -28,4 +28,4 @@ function isValidURL(address) {
   return re.test(String(address).toLowerCase())
 }
 
-export { isValidId, isValidEmail, isValidHostnameOrIp, isValidURL }
+export { isValidEmail, isValidHostnameOrIp, isValidId, isValidURL }

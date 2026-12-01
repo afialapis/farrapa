@@ -56,4 +56,4 @@ function blendColors(c0, c1, p) {
   )
 }
 
-export { isTooDark, shadeColor, blendColors }
+export { blendColors, isTooDark, shadeColor }

@@ -1,6 +1,6 @@
 {
   "name": "farrapa",
-  "version": "3.0.0-beta.10",
+  "version": "3.0.0-beta.11",
   "description": "diverse utils used by afialapis",
   "author": "Donato Lorenzo <donato@afialapis.com>",
   "contributors": [
@@ -37,7 +37,7 @@
     "prepublishOnly": "npm run lint && npm run site"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.5"
+    "@biomejs/biome": "^2.6.9"
   },
   "dependencies": {
     "tinguir": "^0.0.7"

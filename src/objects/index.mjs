@@ -166,4 +166,4 @@ function objAreEqual(...args) {
   return true
 }
 
-export { isEmptyObject, objFilter, objClone, objAreEqual }
+export { isEmptyObject, objAreEqual, objClone, objFilter }

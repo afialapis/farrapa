@@ -96,4 +96,4 @@ const b64Size = (b64String) => {
 }
 */
 
-export { b64toBlob, uint8arrayToBase64, arrayBufferToBase64, b64Size }
+export { arrayBufferToBase64, b64Size, b64toBlob, uint8arrayToBase64 }
